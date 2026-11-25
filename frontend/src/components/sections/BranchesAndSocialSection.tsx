@@ -202,7 +202,7 @@ export function BranchesAndSocialSection({
             <div className="max-w-sm">
               <ModaAustralLogo className="h-14 w-auto text-white" />
               <p className="font-acumin mt-3 text-[15px] font-light text-white/75">
-                Moda circular y reutilización textil en Carretera Austral Km 33 (Lenca) y Puerto Montt.
+                Moda circular y reutilización textil en Carretera Austral Km 32 (Lenca) y Barrio Puerto (Puerto Montt).
               </p>
             </div>
 

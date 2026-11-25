@@ -9,8 +9,8 @@ interface OffersShowcaseProps {
 const MARQUEE_ITEMS = [
   'Todo a $1.000 en Percheros Seleccionados',
   'Promoción 3 Prendas por $10.000',
-  'Sede Lenca · Carretera Austral Km 33',
-  'Sede Puerto Montt · Sector Urbano',
+  'Sede Lenca · Carretera Austral Km 32',
+  'Sede Puerto Montt · Barrio Puerto',
   'Consulta Disponibilidad con Foto',
 ];
 

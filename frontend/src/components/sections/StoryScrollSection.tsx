@@ -6,7 +6,7 @@ const STORY_CHAPTERS = [
     number: '01',
     subtitle: 'El origen en Carretera Austral',
     title: 'Nacimos en la ruta costera de Lenca',
-    body: 'Moda Austral comenzó como un espacio cercano en el kilómetro 33 de la Carretera Austral, pensado para que vecinas, familias y viajeros encontraran abrigo, calzado y vestuario noble a precios accesibles, alargando la vida útil de cada prenda.',
+    body: 'Moda Austral comenzó como un espacio cercano en el kilómetro 32 de la Carretera Austral, pensado para que vecinas, familias y viajeros encontraran abrigo, calzado y vestuario noble a precios accesibles, alargando la vida útil de cada prenda.',
     placeholderLabel: 'Fotografía histórica · Sede Lenca',
   },
   {
