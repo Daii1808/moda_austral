@@ -43,15 +43,15 @@ export const BRANCHES: BranchDetail[] = [
   {
     id: 'Puerto Montt',
     name: 'Sede Puerto Montt',
-    badge: 'Punto Urbano · Puerto Montt',
-    sector: 'Barrio Puerto · Puerto Montt',
-    address: 'Barrio Puerto, Puerto Montt, Región de Los Lagos',
+    badge: 'Sucursal Centro · Torre Campanario',
+    sector: 'Torre Campanario · Of. 306, Puerto Montt',
+    address: 'Torre Campanario, Of. 306 (Benavente 550, Centro), Puerto Montt',
     schedule: 'Lunes a Sábado: 10:30 a 19:30 hrs · Domingo: Cerrado',
-    reference: 'Conexión directa con locomoción colectiva en Barrio Puerto; atención ágil para consultas y retiro.',
+    reference: 'Edificio Torre Campanario, Oficina 306, pleno centro de Puerto Montt.',
     specialties: 'Denim seleccionado, calzado reacondicionado, chaquetas, bolsos y vestuario.',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Barrio+Puerto,+Puerto+Montt,+Regi%C3%B3n+de+Los+Lagos,+Chile',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Torre+Campanario,+Benavente+550,+Puerto+Montt,+Chile',
     mapEmbedUrl:
-      'https://maps.google.com/maps?q=Barrio+Puerto,+Puerto+Montt,+Regi%C3%B3n+de+Los+Lagos,+Chile&hl=es&z=15&output=embed',
+      'https://maps.google.com/maps?q=Torre+Campanario,+Puerto+Montt,+Chile&hl=es&z=16&output=embed',
   },
 ];
 
