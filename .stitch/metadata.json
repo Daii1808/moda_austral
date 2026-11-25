@@ -1,0 +1,35 @@
+{
+  "projectId": "5549368454974999783",
+  "projectName": "projects/5549368454974999783",
+  "title": "Moda Austral — Rediseño Botánico & Gestión Comercial",
+  "designSystem": "assets/1340093819442209841",
+  "palette": [
+    "#46562D",
+    "#ADB293",
+    "#8592B4",
+    "#E8E9E4"
+  ],
+  "screens": {
+    "landing_botanica": {
+      "name": "projects/5549368454974999783/screens/835e16bac1a645b4904c363980c74acb",
+      "id": "835e16bac1a645b4904c363980c74acb",
+      "title": "Moda Austral · Boutique Circular en el Sur de Chile",
+      "screenshotUrl": "https://stitch.googleapis.com/v1/projects/5549368454974999783/files/77dc9714715b4ed792e04c026482714d:download",
+      "htmlUrl": "https://stitch.googleapis.com/v1/projects/5549368454974999783/files/a2b0f700b22641d98aac964c8915936f:download"
+    },
+    "dashboard_duena_adriana": {
+      "name": "projects/5549368454974999783/screens/99b65425e3f44de086507eaca6084199",
+      "id": "99b65425e3f44de086507eaca6084199",
+      "title": "Panel Ejecutivo · Moda Austral",
+      "screenshotUrl": "https://stitch.googleapis.com/v1/projects/5549368454974999783/files/00dc0f5355bd41e18e8c45402eac4d8c:download",
+      "htmlUrl": "https://stitch.googleapis.com/v1/projects/5549368454974999783/files/3686ff32e7a9409ca95570327d4d4fe7:download"
+    },
+    "panel_vendedora_sede": {
+      "name": "projects/5549368454974999783/screens/2f6c2db803c648bb9635b49f3f16a341",
+      "id": "2f6c2db803c648bb9635b49f3f16a341",
+      "title": "Terminal POS & Operaciones en Tienda · Moda Austral",
+      "screenshotUrl": "https://stitch.googleapis.com/v1/projects/5549368454974999783/files/07c90d8328a24e64aa8be8a25a20d1d7:download",
+      "htmlUrl": "https://stitch.googleapis.com/v1/projects/5549368454974999783/files/743071b9b6ba4eebabd02881d03179ee:download"
+    }
+  }
+}

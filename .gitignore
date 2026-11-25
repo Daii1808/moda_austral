@@ -15,3 +15,7 @@ Thumbs.db
 
 # Raw high-res source PNGs (optimized copies are in frontend/public/images/catalogo/)
 FotosModaAustral_111126/
+
+# Stitch downloaded preview binaries
+.stitch/designs/
+
