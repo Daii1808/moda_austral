@@ -30,25 +30,25 @@ export function BotanicalHero({
         }}
       >
         <img
-          src="/images/drive/hero-interior-botanico.jpg"
+          src="/images/drive/hero-coleccion-botanica.jpg"
           alt=""
           fetchPriority="high"
           decoding="async"
           className="hd-photo object-center"
         />
-        {/* Gradiente multicapa calibrado para contraste AAA de elementos blancos superpuestos sin apagar la nitidez HD */}
+        {/* Gradiente multicapa calibrado para contraste AAA de elementos blancos superpuestos luciendo los tonos botánicos de las prendas */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(16,22,11,0.80) 0%, rgba(18,24,12,0.56) 42%, rgba(18,24,12,0.70) 78%, rgba(16,22,11,0.92) 100%)',
+              'linear-gradient(180deg, rgba(16,22,11,0.74) 0%, rgba(18,24,12,0.48) 44%, rgba(18,24,12,0.64) 78%, rgba(16,22,11,0.90) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 50% 46%, rgba(16,22,11,0.48) 0%, rgba(16,22,11,0.15) 62%, rgba(16,22,11,0.55) 100%)',
+              'radial-gradient(circle at 50% 46%, rgba(16,22,11,0.56) 0%, rgba(16,22,11,0.16) 62%, rgba(16,22,11,0.48) 100%)',
           }}
         />
       </div>

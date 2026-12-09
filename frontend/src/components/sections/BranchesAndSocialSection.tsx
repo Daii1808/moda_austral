@@ -72,8 +72,8 @@ export function BranchesAndSocialSection({
             </p>
           </div>
 
-          {/* Dos Regiones Comunes Gestalt (Mapa + Datos + Botones Fitts claramente agrupados por sucursal) */}
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10">
+          {/* Dos Regiones Comunes Gestalt con botones simétricos en horizontal */}
+          <div className="grid grid-cols-1 gap-10 xl:grid-cols-2 xl:gap-10">
             {BRANCHES.map((branch) => (
               <article
                 key={branch.id}
@@ -102,44 +102,46 @@ export function BranchesAndSocialSection({
                     {branch.name}
                   </h3>
 
-                  <p className="font-acumin mt-2.5 text-[16px] font-normal leading-relaxed text-[#242D1B]">
+                  <p className="font-acumin mt-2.5 mb-5 text-[16px] font-normal leading-relaxed text-[#242D1B]">
                     {branch.reference}
                   </p>
 
-                  <dl className="mt-5 space-y-2.5 border-y border-[#BFC6AF] py-4 text-[16px]">
-                    <div className="flex flex-col sm:flex-row sm:gap-3">
-                      <dt className="min-w-[100px] font-medium text-[#171E10]">Dirección:</dt>
-                      <dd className="font-normal text-[#242D1B]">{branch.address}</dd>
-                    </div>
-                    <div className="flex flex-col sm:flex-row sm:gap-3">
-                      <dt className="min-w-[100px] font-medium text-[#171E10]">Horario:</dt>
-                      <dd className="font-normal text-[#242D1B]">{branch.schedule}</dd>
-                    </div>
-                    <div className="flex flex-col sm:flex-row sm:gap-3">
-                      <dt className="min-w-[100px] font-medium text-[#171E10]">En tienda:</dt>
-                      <dd className="font-normal text-[#242D1B]">{branch.specialties}</dd>
-                    </div>
-                  </dl>
+                  <div className="mt-auto">
+                    <dl className="space-y-2.5 border-y border-[#BFC6AF] py-4 text-[16px]">
+                      <div className="flex flex-col sm:flex-row sm:gap-3">
+                        <dt className="min-w-[100px] font-medium text-[#171E10]">Dirección:</dt>
+                        <dd className="font-normal text-[#242D1B]">{branch.address}</dd>
+                      </div>
+                      <div className="flex flex-col sm:flex-row sm:gap-3">
+                        <dt className="min-w-[100px] font-medium text-[#171E10]">Horario:</dt>
+                        <dd className="font-normal text-[#242D1B]">{branch.schedule}</dd>
+                      </div>
+                      <div className="flex flex-col sm:flex-row sm:gap-3">
+                        <dt className="min-w-[100px] font-medium text-[#171E10]">En tienda:</dt>
+                        <dd className="font-normal text-[#242D1B]">{branch.specialties}</dd>
+                      </div>
+                    </dl>
 
-                  {/* Botones regulados por Ley de Fitts (min-h-52px) */}
-                  <div className="mt-6 flex flex-wrap items-center gap-3.5">
-                    <a
-                      href={branch.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#3D4C26] px-6 py-3 text-[15px] font-medium text-white shadow-sm transition-colors hover:bg-[#222B16]"
-                    >
-                      <span>Abrir ruta en Google Maps</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
+                    {/* Botones regulados por Ley de Fitts (min-h-52px) alineados siempre en horizontal (2 columnas iguales) */}
+                    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <a
+                        href={branch.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[52px] w-full items-center justify-center gap-1.5 rounded-full bg-[#3D4C26] px-4 py-3 text-[14px] font-medium whitespace-nowrap text-white shadow-sm transition-colors hover:bg-[#222B16] 2xl:text-[15px]"
+                      >
+                        <span>Abrir ruta en Google Maps</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
 
-                    <button
-                      type="button"
-                      onClick={() => onSelectBranchForPhoto(branch.id)}
-                      className="inline-flex min-h-[52px] cursor-pointer items-center gap-2 rounded-full border-2 border-[#3D4C26] bg-white px-6 py-3 text-[15px] font-medium text-[#222B16] transition-colors hover:bg-[#3D4C26]/10"
-                    >
-                      <span>Consultar a {branch.name}</span>
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => onSelectBranchForPhoto(branch.id)}
+                        className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border-2 border-[#3D4C26] bg-white px-4 py-3 text-[14px] font-medium whitespace-nowrap text-[#222B16] transition-colors hover:bg-[#3D4C26]/10 2xl:text-[15px]"
+                      >
+                        <span>Consultar a {branch.name}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>

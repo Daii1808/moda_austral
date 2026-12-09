@@ -16,13 +16,13 @@ function assert(condition, message) {
 
 // 1. Verificar banco de 15 imágenes HD de Google Drive presentes y coherentes
 const requiredDrivePhotos = [
-  'hero-interior-botanico.jpg',
+  'hero-coleccion-botanica.jpg',
   'oferta-todo-mil.jpg',
   'oferta-tres-por-diez.jpg',
   'historia-vitrina-botanica.jpg',
   'historia-interior-tienda.jpg',
   'historia-espejo-identidad.jpg',
-  'espacio-pantalones-colores.jpg',
+  'espacio-sandalias-botanico.jpg',
   'espacio-denim-mezclilla.jpg',
   'espacio-camisas-estacion.jpg',
   'espacio-abrigos-sur.jpg',
@@ -69,10 +69,16 @@ assert(
 
 const heroCode = fs.readFileSync(path.join(rootDir, 'src/components/sections/BotanicalHero.tsx'), 'utf8');
 assert(
-  heroCode.includes('/images/drive/hero-interior-botanico.jpg') &&
+  heroCode.includes('/images/drive/hero-coleccion-botanica.jpg') &&
     heroCode.includes('linear-gradient') &&
     heroCode.includes('min-h-[54px]'),
   'Portada HD con gradiente multicapa de alto contraste y botones regulados por Ley de Fitts (>=54px)',
+);
+
+const branchesCode = fs.readFileSync(path.join(rootDir, 'src/components/sections/BranchesAndSocialSection.tsx'), 'utf8');
+assert(
+  branchesCode.includes('sm:grid-cols-2') && branchesCode.includes('whitespace-nowrap'),
+  'Botones de Sede Lenca y Sede Puerto Montt alineados simétricamente en horizontal',
 );
 
 const spacesCode = fs.readFileSync(path.join(rootDir, 'src/components/sections/StoreSpacesGallery.tsx'), 'utf8');

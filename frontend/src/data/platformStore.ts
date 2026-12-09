@@ -17,13 +17,6 @@ const SESSION_KEY = 'moda_austral_active_user_v1';
 
 export const DRIVE_HD_GALLERY = [
   {
-    id: 'esp-pantalones',
-    tag: 'Vestuario Diario',
-    title: 'Pantalones, Cargos y Tonos Tierra',
-    caption: 'Cortes cómodos y telas resistentes seleccionadas por talla en ambas sucursales.',
-    imageUrl: '/images/drive/espacio-pantalones-colores.jpg',
-  },
-  {
     id: 'esp-denim',
     tag: 'Mezclilla Seleccionada',
     title: 'Línea Denim y Jeans Clásicos',
@@ -38,13 +31,6 @@ export const DRIVE_HD_GALLERY = [
     imageUrl: '/images/drive/espacio-camisas-estacion.jpg',
   },
   {
-    id: 'esp-abrigos',
-    tag: 'Clima Austral',
-    title: 'Parkas, Chaquetas y Abrigo',
-    caption: 'Capas térmicas e impermeables pensadas para la lluvia y el frío del sur.',
-    imageUrl: '/images/drive/espacio-abrigos-sur.jpg',
-  },
-  {
     id: 'esp-bolsos',
     tag: 'Complementos',
     title: 'Carteras, Bolsos y Mochilas',
@@ -52,10 +38,24 @@ export const DRIVE_HD_GALLERY = [
     imageUrl: '/images/drive/espacio-bolsos-mochilas.jpg',
   },
   {
+    id: 'esp-abrigos',
+    tag: 'Clima Austral',
+    title: 'Parkas, Chaquetas y Abrigo',
+    caption: 'Capas térmicas e impermeables pensadas para la lluvia y el frío del sur.',
+    imageUrl: '/images/drive/espacio-abrigos-sur.jpg',
+  },
+  {
+    id: 'esp-sandalias',
+    tag: 'Calzado de Temporada',
+    title: 'Sandalias, Terraplén y Verano',
+    caption: 'Calzado cómodo seleccionado en cuero, yute y corcho para días cálidos.',
+    imageUrl: '/images/drive/espacio-sandalias-botanico.jpg',
+  },
+  {
     id: 'esp-calzado',
-    tag: 'Calzado y Hogar',
-    title: 'Zapatillas Urbanas y Ropa de Cama',
-    caption: 'Calzado seleccionado en excelente estado junto a textiles y cobertores de hogar.',
+    tag: 'Calzado Urbano',
+    title: 'Zapatillas Urbanas Seleccionadas',
+    caption: 'Modelos clásicos y deportivos revisados par por par en ambas sucursales.',
     imageUrl: '/images/drive/espacio-calzado-urbano.jpg',
   },
 ] as const;
