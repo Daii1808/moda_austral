@@ -12,16 +12,16 @@ export function BotanicalHero({
   heroSubtext,
 }: BotanicalHeroProps) {
   const clampedY = Math.min(scrollY, 850);
-  const bgTranslate = Math.round(clampedY * 0.2);
-  const contentOpacity = Math.max(0.2, 1 - clampedY / 780).toFixed(3);
+  const bgTranslate = Math.round(clampedY * 0.18);
+  const contentOpacity = Math.max(0.22, 1 - clampedY / 800).toFixed(3);
 
   return (
     <section
       id="inicio"
       aria-label="Portada Moda Austral"
-      className="relative min-h-[92vh] w-full overflow-hidden bg-[#5A5E57] px-4 pt-28 pb-16 sm:px-8 sm:pt-36 sm:pb-24"
+      className="relative min-h-[92vh] w-full overflow-hidden bg-[#171E10] px-4 pt-32 pb-20 sm:px-8 sm:pt-40 sm:pb-24"
     >
-      {/* Fondo gris neutro limpio para futura fotografía de portada + parallax suave */}
+      {/* Fotografía Real en Alta Definición 2400px del interior botánico de la tienda */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 will-change-transform"
@@ -29,47 +29,64 @@ export function BotanicalHero({
           transform: `translate3d(0, ${bgTranslate}px, 0)`,
         }}
       >
-        <div className="h-full w-full bg-[#686C65]" />
+        <img
+          src="/images/drive/hero-interior-botanico.jpg"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="hd-photo object-center"
+        />
+        {/* Gradiente multicapa calibrado para contraste AAA de elementos blancos superpuestos sin apagar la nitidez HD */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 50% 44%, rgba(45,48,43,0.18) 0%, rgba(36,40,35,0.52) 100%)',
+              'linear-gradient(180deg, rgba(16,22,11,0.80) 0%, rgba(18,24,12,0.56) 42%, rgba(18,24,12,0.70) 78%, rgba(16,22,11,0.92) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 46%, rgba(16,22,11,0.48) 0%, rgba(16,22,11,0.15) 62%, rgba(16,22,11,0.55) 100%)',
           }}
         />
       </div>
 
-      {/* Contenido central: Logo 100% Blanco Protagonista + Subtítulo Acumin más contenido */}
+      {/* Grupo Central con Proximidad Gestalt clara: Identidad -> Propuesta -> Acciones */}
       <div
-        className="relative z-10 mx-auto flex min-h-[70vh] max-w-5xl flex-col items-center justify-center text-center"
+        className="relative z-10 mx-auto flex min-h-[68vh] max-w-5xl flex-col items-center justify-center text-center"
         style={{ opacity: contentOpacity }}
       >
-        <span className="font-acumin mb-6 inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/20 px-4 py-1.5 text-xs tracking-[0.18em] uppercase text-white backdrop-blur-sm">
-          Lenca · Carretera Austral y Puerto Montt
+        {/* Píldora superpuesta de alto contraste */}
+        <span className="font-acumin mb-6 inline-flex items-center gap-2 rounded-full border border-white/65 bg-[#141B0D]/80 px-4 py-1.5 text-xs font-normal tracking-[0.16em] uppercase text-white shadow-md backdrop-blur-md">
+          <span className="h-2 w-2 rounded-full bg-[#ADB293]" aria-hidden="true" />
+          Sede Lenca Km 32 · Sede Puerto Montt
         </span>
 
-        {/* Logo Oficial Grande 100% Blanco (Hoja arriba + Moda Austral abajo) */}
-        <div className="mb-6 w-full max-w-[340px] sm:max-w-[500px] md:max-w-[600px]">
+        {/* Logo Oficial 100% Blanco Protagonista */}
+        <div className="mb-5 w-full max-w-[340px] sm:max-w-[500px] md:max-w-[580px]">
           <ModaAustralLogo
             ariaLabel="Moda Austral"
-            className="mx-auto h-auto w-full text-white"
+            className="mx-auto h-auto w-full text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.65)]"
           />
         </div>
 
-        {/* Subtítulo y párrafo en Acumin más pequeños para que el Logo predomine */}
-        <h1 className="font-acumin max-w-2xl text-lg font-normal tracking-wide text-white sm:text-xl md:text-[22px]">
-          {heroTagline}
-        </h1>
+        {/* Subtítulo y párrafo agrupados por Ley de Proximidad con alto contraste sobre el scrim */}
+        <div className="max-w-xl space-y-2.5">
+          <h1 className="font-acumin text-lg font-normal tracking-wide text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] sm:text-xl md:text-[22px]">
+            {heroTagline}
+          </h1>
+          <p className="font-acumin text-[15px] font-light leading-relaxed text-white/95 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)] sm:text-[16px]">
+            {heroSubtext}
+          </p>
+        </div>
 
-        <p className="font-acumin mt-3 max-w-xl text-[15px] font-light leading-relaxed text-white/88 sm:text-[16px]">
-          {heroSubtext}
-        </p>
-
-        {/* Botones de Acción */}
-        <div className="mt-9 flex flex-col items-center gap-3.5 sm:flex-row">
+        {/* Botones regulados por Ley de Fitts (min-h-54px, áreas cómodas y contraste nítido) */}
+        <div className="mt-10 flex w-full max-w-md flex-col items-stretch justify-center gap-3.5 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-4">
           <a
             href="#consulta-foto"
-            className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3 text-[15px] font-normal text-[#1E2616] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E8E9E4]"
+            className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-white px-8 py-3.5 text-[16px] font-medium text-[#171E10] shadow-[0_10px_28px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E8E9E4]"
           >
             <span>Consultar Prenda con Foto</span>
             <span aria-hidden="true">↓</span>
@@ -77,7 +94,7 @@ export function BotanicalHero({
 
           <a
             href="#sucursales"
-            className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/60 bg-black/20 px-7 py-3 text-[15px] font-normal text-white backdrop-blur-sm transition-all duration-300 hover:bg-[#46562D] hover:border-[#46562D]"
+            className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full border-2 border-white/85 bg-[#141B0D]/75 px-8 py-3.5 text-[16px] font-medium text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#ADB293] hover:bg-[#3D4C26]"
           >
             <span>Ver Ubicaciones en Mapa</span>
           </a>
@@ -85,11 +102,11 @@ export function BotanicalHero({
 
         <a
           href="#ofertas"
-          aria-label="Bajar a ofertas y contenido"
-          className="mt-12 inline-flex flex-col items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-white/80 transition-colors hover:text-white"
+          aria-label="Bajar a ofertas disponibles"
+          className="mt-12 inline-flex min-h-[44px] flex-col items-center justify-center gap-2 px-4 text-[11px] font-medium tracking-[0.2em] uppercase text-white/90 transition-colors hover:text-white"
         >
-          <span>Deslizar</span>
-          <span className="flex h-8 w-5 items-start justify-center rounded-full border border-white/55 p-1">
+          <span>Explorar tienda</span>
+          <span className="flex h-8 w-5 items-start justify-center rounded-full border border-white/75 bg-[#141B0D]/50 p-1">
             <span className="h-2 w-1 animate-bounce rounded-full bg-white" />
           </span>
         </a>

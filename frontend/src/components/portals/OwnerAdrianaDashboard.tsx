@@ -12,6 +12,7 @@ import type {
 } from '@/types/platform';
 import {
   compressUploadedImage,
+  CURATED_DRIVE_BANNERS,
   formatCLP,
   formatDateCL,
   getTodayIsoDate,
@@ -651,9 +652,25 @@ export function OwnerAdrianaDashboard({
                           onClick={() => setNewBannerImg('')}
                           className="cursor-pointer text-xs text-[#1E2616]/70 underline"
                         >
-                          Dejar en gris
+                          Quitar imagen
                         </button>
                       )}
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {CURATED_DRIVE_BANNERS.map((p) => (
+                        <button
+                          key={p.url}
+                          type="button"
+                          onClick={() => setNewBannerImg(p.url)}
+                          className={`min-h-[34px] cursor-pointer rounded-full border px-3 py-1 text-xs ${
+                            newBannerImg === p.url
+                              ? 'border-[#3D4C26] bg-[#3D4C26] font-medium text-white'
+                              : 'border-[#979E7E] bg-white text-[#171E10]'
+                          }`}
+                        >
+                          {p.label}
+                        </button>
+                      ))}
                     </div>
                   </div>
 

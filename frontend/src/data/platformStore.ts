@@ -12,8 +12,61 @@ import type {
   UserAccount,
 } from '@/types/platform';
 
-const STORAGE_KEY = 'moda_austral_botanico_v3';
+const STORAGE_KEY = 'moda_austral_botanico_v4';
 const SESSION_KEY = 'moda_austral_active_user_v1';
+
+export const DRIVE_HD_GALLERY = [
+  {
+    id: 'esp-pantalones',
+    tag: 'Vestuario Diario',
+    title: 'Pantalones, Cargos y Tonos Tierra',
+    caption: 'Cortes cómodos y telas resistentes seleccionadas por talla en ambas sucursales.',
+    imageUrl: '/images/drive/espacio-pantalones-colores.jpg',
+  },
+  {
+    id: 'esp-denim',
+    tag: 'Mezclilla Seleccionada',
+    title: 'Línea Denim y Jeans Clásicos',
+    caption: 'Variedad permanente de lavados, tiros y tallas revisadas prenda por prenda.',
+    imageUrl: '/images/drive/espacio-denim-mezclilla.jpg',
+  },
+  {
+    id: 'esp-camisas',
+    tag: 'Media Estación',
+    title: 'Camisas, Blusas y Polos',
+    caption: 'Prendas frescas de algodón y fibras livianas listas para combinar.',
+    imageUrl: '/images/drive/espacio-camisas-estacion.jpg',
+  },
+  {
+    id: 'esp-abrigos',
+    tag: 'Clima Austral',
+    title: 'Parkas, Chaquetas y Abrigo',
+    caption: 'Capas térmicas e impermeables pensadas para la lluvia y el frío del sur.',
+    imageUrl: '/images/drive/espacio-abrigos-sur.jpg',
+  },
+  {
+    id: 'esp-bolsos',
+    tag: 'Complementos',
+    title: 'Carteras, Bolsos y Mochilas',
+    caption: 'Accesorios funcionales de uso diario en cuero ecológico, lona y texturas.',
+    imageUrl: '/images/drive/espacio-bolsos-mochilas.jpg',
+  },
+  {
+    id: 'esp-calzado',
+    tag: 'Calzado y Hogar',
+    title: 'Zapatillas Urbanas y Ropa de Cama',
+    caption: 'Calzado seleccionado en excelente estado junto a textiles y cobertores de hogar.',
+    imageUrl: '/images/drive/espacio-calzado-urbano.jpg',
+  },
+] as const;
+
+export const CURATED_DRIVE_BANNERS = [
+  { label: 'Blusas y Tejidos Livianos', url: '/images/drive/oferta-todo-mil.jpg' },
+  { label: 'Chaquetas y Camisas Estación', url: '/images/drive/oferta-tres-por-diez.jpg' },
+  { label: 'Pantalones Tonos Tierra', url: '/images/drive/espacio-pantalones-colores.jpg' },
+  { label: 'Perchero Denim y Jeans', url: '/images/drive/espacio-denim-mezclilla.jpg' },
+  { label: 'Textiles y Ropa de Hogar', url: '/images/drive/espacio-textiles-hogar.jpg' },
+] as const;
 
 export const STORE_SOCIALS = {
   whatsappNumber: '56944704389',
@@ -336,7 +389,6 @@ function buildInitialSeedState(): PlatformState {
     },
   ];
 
-  // Sin fotos vinculadas por defecto (imageUrl vacío -> espacio gris limpio)
   const inquiries: PhotoInquiry[] = [
     {
       id: 'inq-101',
@@ -348,8 +400,8 @@ function buildInitialSeedState(): PlatformState {
       branch: 'Puerto Montt',
       size: 'M / 38',
       description:
-        'Busco una chaqueta o camisa de mezclilla gruesa en lavado clásico para usar sobre chalecos.',
-      imageUrl: '',
+        'Busco un jeans o pantalón de mezclilla en lavado azul clásico parecido a los de esta foto.',
+      imageUrl: '/images/drive/espacio-denim-mezclilla.jpg',
       status: 'pendiente',
     },
     {
@@ -362,11 +414,11 @@ function buildInitialSeedState(): PlatformState {
       branch: 'Lenca',
       size: 'M / Holgada',
       description:
-        '¿Tienen algún cárdigan o chaleco tejido en tonos crudos o verde musgo dentro de la promo 3 x $10.000?',
-      imageUrl: '',
+        '¿Tienen blusas o chalecos livianos en tonos pastel o salvia dentro de las ofertas de la semana?',
+      imageUrl: '/images/drive/oferta-todo-mil.jpg',
       status: 'disponible',
       replyMessage:
-        '¡Hola Carolina! Sí, en Sede Lenca tenemos cárdigans tejidos talla M/L incluidos en la promoción de 3 prendas por $10.000.',
+        '¡Hola Carolina! Sí, en Sede Lenca tenemos blusas y tejidos livianos talla M/L disponibles en perchero promocional.',
       repliedBy: 'Camila Soto · Sede Lenca',
       repliedAt: 'Ayer · 17:12',
     },
@@ -380,7 +432,7 @@ function buildInitialSeedState(): PlatformState {
       subtitle:
         'Percheros especiales seleccionados con prendas de temporada a solo mil pesos cada una. Calidad y reutilización al alcance de todas las familias.',
       branchScope: 'Ambas Sedes',
-      imageUrl: '',
+      imageUrl: '/images/drive/oferta-todo-mil.jpg',
       active: true,
       validUntil: 'Hasta agotar stock semanal',
     },
@@ -391,7 +443,7 @@ function buildInitialSeedState(): PlatformState {
       subtitle:
         'Elige y combina 3 prendas seleccionadas de vestuario en Sede Lenca o Sede Puerto Montt pagando solo diez mil pesos por el pack.',
       branchScope: 'Ambas Sedes',
-      imageUrl: '',
+      imageUrl: '/images/drive/oferta-tres-por-diez.jpg',
       active: true,
       validUntil: 'Disponible en ambas sucursales',
     },
@@ -410,13 +462,31 @@ function buildInitialSeedState(): PlatformState {
 
 export function loadPlatformState(): PlatformState {
   try {
+    // Limpia versiones antiguas de caché del navegador para que todos vean las fotos HD actuales
+    localStorage.removeItem('moda_austral_botanico_v1');
+    localStorage.removeItem('moda_austral_botanico_v2');
+    localStorage.removeItem('moda_austral_botanico_v3');
+
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       const seed = buildInitialSeedState();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
       return seed;
     }
-    return JSON.parse(raw) as PlatformState;
+    const parsed = JSON.parse(raw) as PlatformState;
+    const isCurrentAsset = (url: string) =>
+      url.startsWith('/images/drive/') || url.startsWith('data:image/');
+    const hasOutdatedAsset =
+      parsed.banners?.some((b) => !isCurrentAsset(b.imageUrl)) ||
+      parsed.inquiries?.some((i) => !isCurrentAsset(i.imageUrl));
+
+    if (hasOutdatedAsset) {
+      const freshSeed = buildInitialSeedState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(freshSeed));
+      return freshSeed;
+    }
+
+    return parsed;
   } catch {
     return buildInitialSeedState();
   }

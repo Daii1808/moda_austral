@@ -31,6 +31,7 @@
     <!-- Open Graph / WhatsApp Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CL" />
+    <meta property="og:url" content="https://modaaustral.cl/" />
     <meta property="og:site_name" content="Moda Austral" />
     <meta
       property="og:title"
@@ -40,13 +41,23 @@
       property="og:description"
       content="Conoce nuestra historia en Carretera Austral, visita nuestras sedes en Lenca y Puerto Montt o sube una foto de referencia para consultar disponibilidad."
     />
+    <meta property="og:image" content="https://modaaustral.cl/images/drive/hero-interior-botanico.jpg" />
 
     <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Moda Austral — Lenca y Puerto Montt" />
     <meta
       name="twitter:description"
       content="Moda circular en el sur de Chile. Consulta disponibilidad con foto o visítanos en Sede Lenca y Sede Puerto Montt."
+    />
+    <meta name="twitter:image" content="https://modaaustral.cl/images/drive/hero-interior-botanico.jpg" />
+
+    <!-- Preload Portada HD Estática para carga inmediata en modaaustral.cl -->
+    <link
+      rel="preload"
+      href="/images/drive/hero-interior-botanico.jpg"
+      as="image"
+      fetchpriority="high"
     />
 
     <!-- Preload Fuente Secundaria Oficial Local (Tentang Nanti Demo) -->
@@ -74,7 +85,8 @@
         "name": "Moda Austral",
         "description": "Moda circular y reutilización textil en Lenca y Puerto Montt, Región de Los Lagos.",
         "telephone": "+56944704389",
-        "image": "/images/catalogo/ma-03.jpg",
+        "url": "https://modaaustral.cl",
+        "image": "https://modaaustral.cl/images/drive/hero-interior-botanico.jpg",
         "address": [
           {
             "@type": "PostalAddress",

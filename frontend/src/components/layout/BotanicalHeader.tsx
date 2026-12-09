@@ -15,8 +15,9 @@ interface BotanicalHeaderProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Historia', href: '#historia' },
   { label: 'Ofertas', href: '#ofertas' },
+  { label: 'Espacios', href: '#espacios' },
+  { label: 'Historia', href: '#historia' },
   { label: 'Consulta con Foto', href: '#consulta-foto' },
   { label: 'Sucursales', href: '#sucursales' },
   { label: 'Redes', href: '#comunidad' },
@@ -56,16 +57,16 @@ export function BotanicalHeader({
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      {/* Cinta superior informativa */}
+      {/* Cinta superior de alto contraste */}
       {!solidBar && (
-        <div className="bg-[#2B361B] text-white">
+        <div className="border-b border-white/15 bg-[#171E10] text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-xs sm:px-8 sm:text-[13px]">
-            <p className="truncate font-light text-white/95">{topAnnouncement}</p>
+            <p className="truncate font-normal text-white">{topAnnouncement}</p>
             <a
               href={`https://wa.me/${STORE_SOCIALS.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-numeric ml-4 hidden shrink-0 items-center gap-1.5 text-[#ADB293] transition-colors hover:text-white sm:inline-flex"
+              className="font-numeric ml-4 hidden shrink-0 items-center gap-1.5 font-medium text-[#D8DEC7] transition-colors hover:text-white sm:inline-flex"
             >
               <span>WhatsApp {STORE_SOCIALS.whatsappDisplay}</span>
               <span aria-hidden="true">↗</span>
@@ -74,14 +75,14 @@ export function BotanicalHeader({
         </div>
       )}
 
-      {/* Barra principal persistente con el Logo Oficial Apilado (Hoja arriba + Moda Austral abajo) */}
+      {/* Barra principal con gradiente calibrado sobre imagen HD y áreas táctiles reguladas (Ley de Fitts) */}
       <div
         className={`relative z-20 transition-all duration-300 ${
           mobileOpen
-            ? 'border-b border-[#ADB293]/70 bg-[#F4F5F1] py-2.5 text-[#1E2616]'
+            ? 'border-b border-[#979E7E] bg-[#FAFAF7] py-2.5 text-[#171E10]'
             : solidBar
-              ? 'border-b border-[#ADB293]/55 bg-[#E8E9E4]/96 py-2.5 text-[#1E2616] backdrop-blur-md'
-              : 'bg-gradient-to-b from-[#1E2616]/65 via-[#1E2616]/25 to-transparent py-3.5 text-white sm:py-4'
+              ? 'border-b border-[#B6BDA2] bg-[#FAFAF7]/97 py-2.5 text-[#171E10] shadow-[0_6px_24px_rgba(20,26,13,0.08)] backdrop-blur-md'
+              : 'bg-gradient-to-b from-[#11170B]/92 via-[#11170B]/62 to-transparent py-3.5 text-white sm:py-4'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
@@ -97,8 +98,8 @@ export function BotanicalHeader({
               }
             }}
             aria-label="Ir al inicio de Moda Austral"
-            className={`inline-flex shrink-0 items-center transition-colors duration-300 ${
-              solidBar ? 'text-[#46562D]' : 'text-white'
+            className={`inline-flex min-h-[44px] shrink-0 items-center transition-colors duration-300 ${
+              solidBar ? 'text-[#3D4C26]' : 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'
             }`}
           >
             <ModaAustralLogo
@@ -108,17 +109,17 @@ export function BotanicalHeader({
             />
           </a>
 
-          {/* Navegación Desktop */}
-          <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex">
+          {/* Navegación Desktop con áreas de clic amplias (Ley de Fitts: min-h-44px + padding horizontal) */}
+          <nav aria-label="Navegación principal" className="hidden items-center gap-1.5 lg:flex">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => handleAnchorClick(item.href)}
-                className={`relative py-1 text-[15px] font-light transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-[15px] font-normal transition-colors ${
                   solidBar
-                    ? 'text-[#1E2616] hover:text-[#46562D] after:bg-[#46562D]'
-                    : 'text-white hover:text-white after:bg-white'
+                    ? 'text-[#171E10] hover:bg-[#3D4C26]/10 hover:text-[#222B16]'
+                    : 'text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] hover:bg-white/15'
                 }`}
               >
                 {item.label}
@@ -126,8 +127,8 @@ export function BotanicalHeader({
             ))}
           </nav>
 
-          {/* Controles de Perfil + Botón Hamburguesa Móvil */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Controles de Perfil + Menú Hamburguesa (Tamaños regulados >= 44px por Ley de Fitts) */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
             {activeUser ? (
               <div className="flex items-center gap-2">
                 <button
@@ -136,13 +137,13 @@ export function BotanicalHeader({
                     setMobileOpen(false);
                     onSwitchView(activeView === 'portal' ? 'public' : 'portal');
                   }}
-                  className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-xs font-normal whitespace-nowrap transition-colors sm:px-4 sm:text-sm ${
+                  className={`inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-medium whitespace-nowrap shadow-sm transition-colors sm:px-5 sm:text-sm ${
                     activeView === 'portal'
-                      ? 'bg-[#1E2616] text-white hover:bg-[#46562D]'
-                      : 'bg-[#46562D] text-white hover:bg-[#2B361B]'
+                      ? 'bg-[#171E10] text-white hover:bg-[#3D4C26]'
+                      : 'bg-[#3D4C26] text-white hover:bg-[#222B16]'
                   }`}
                 >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#ADB293]" aria-hidden="true" />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#D8DEC7]" aria-hidden="true" />
                   <span>
                     {activeView === 'portal'
                       ? '← Ver Página'
@@ -156,10 +157,10 @@ export function BotanicalHeader({
                 <button
                   type="button"
                   onClick={onOpenAuthModal}
-                  className={`hidden min-h-[40px] cursor-pointer items-center rounded-full border px-3.5 py-2 text-xs font-normal whitespace-nowrap transition-colors md:inline-flex ${
+                  className={`hidden min-h-[46px] cursor-pointer items-center rounded-full border px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors md:inline-flex ${
                     solidBar
-                      ? 'border-[#46562D]/35 text-[#46562D] hover:bg-[#46562D]/10'
-                      : 'border-white/50 text-white hover:bg-white/15'
+                      ? 'border-[#3D4C26] text-[#222B16] hover:bg-[#3D4C26]/10'
+                      : 'border-white/75 bg-[#171E10]/55 text-white backdrop-blur-sm hover:bg-white/20'
                   }`}
                 >
                   Cambiar rol
@@ -167,8 +168,8 @@ export function BotanicalHeader({
                 <button
                   type="button"
                   onClick={onLogout}
-                  className={`hidden cursor-pointer px-2 py-2 text-xs transition-opacity hover:opacity-75 lg:inline-flex ${
-                    solidBar ? 'text-[#1E2616]/70' : 'text-white/85'
+                  className={`hidden min-h-[44px] cursor-pointer items-center px-3 text-xs font-medium transition-opacity hover:opacity-75 lg:inline-flex ${
+                    solidBar ? 'text-[#171E10]/80' : 'text-white'
                   }`}
                 >
                   Salir
@@ -178,10 +179,10 @@ export function BotanicalHeader({
               <button
                 type="button"
                 onClick={onOpenAuthModal}
-                className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-xs font-normal whitespace-nowrap transition-all sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-medium whitespace-nowrap transition-all sm:px-5 sm:text-sm ${
                   solidBar
-                    ? 'bg-[#46562D] text-white hover:bg-[#2B361B]'
-                    : 'border border-white/55 bg-[#1E2616]/40 text-white backdrop-blur-sm hover:bg-white hover:text-[#1E2616]'
+                    ? 'bg-[#3D4C26] text-white shadow-sm hover:bg-[#222B16]'
+                    : 'border border-white/80 bg-[#171E10]/70 text-white shadow-md backdrop-blur-md hover:bg-white hover:text-[#171E10]'
                 }`}
               >
                 <svg
@@ -189,34 +190,34 @@ export function BotanicalHeader({
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="2"
                   aria-hidden="true"
                 >
                   <path d="M20 21a8 8 0 0 0-16 0" />
                   <circle cx="12" cy="8" r="4" />
                 </svg>
-                <span>Perfiles</span>
+                <span>Acceso Perfiles</span>
               </button>
             )}
 
-            {/* Menú Hamburguesa Responsivo (< lg) */}
+            {/* Botón Hamburguesa Táctil 46x46px */}
             <button
               type="button"
               aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
-              className={`inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors lg:hidden ${
+              className={`inline-flex h-[46px] w-[46px] shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors lg:hidden ${
                 solidBar
-                  ? 'border-[#46562D]/30 text-[#1E2616] hover:bg-[#46562D]/10'
-                  : 'border-white/45 bg-[#1E2616]/35 text-white hover:bg-white/15'
+                  ? 'border-[#3D4C26]/45 bg-white text-[#171E10] hover:bg-[#E8E9E4]'
+                  : 'border-white/75 bg-[#171E10]/70 text-white backdrop-blur-md hover:bg-white/20'
               }`}
             >
               {mobileOpen ? (
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M18 6L6 18M6 6l12 12" />
                 </svg>
               ) : (
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 7h16M4 12h16M4 17h11" />
                 </svg>
               )}
@@ -224,59 +225,58 @@ export function BotanicalHeader({
           </div>
         </div>
 
-        {/* Línea de progreso de lectura */}
+        {/* Indicador de progreso de lectura */}
         {activeView === 'public' && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#46562D] transition-transform duration-150"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] origin-left bg-[#3D4C26] transition-transform duration-150"
             style={{
               transform: `scaleX(${isScrolled ? docProgress : 0})`,
-              opacity: isScrolled ? 0.85 : 0,
+              opacity: isScrolled ? 0.95 : 0,
             }}
           />
         )}
       </div>
 
-      {/* Velo oscuro al abrir menú móvil */}
       {mobileOpen && (
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-10 bg-[#1E2616]/50 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-10 bg-[#171E10]/55 backdrop-blur-[2px] lg:hidden"
         />
       )}
 
-      {/* Menú Desplegable Móvil 100% opaco */}
+      {/* Cajón Móvil con objetivos táctiles amplios (min-h-50px por fila) */}
       <div
-        className={`relative z-20 overflow-hidden border-b border-[#ADB293]/75 bg-[#F4F5F1] text-[#1E2616] transition-all duration-300 lg:hidden ${
+        className={`relative z-20 overflow-hidden border-b border-[#979E7E] bg-[#FAFAF7] text-[#171E10] transition-all duration-300 lg:hidden ${
           mobileOpen
-            ? 'max-h-[540px] opacity-100 shadow-2xl'
+            ? 'max-h-[580px] opacity-100 shadow-2xl'
             : 'pointer-events-none max-h-0 border-b-0 opacity-0'
         }`}
       >
         <nav aria-label="Menú móvil" className="mx-auto max-w-7xl px-5 py-6">
-          <div className="divide-y divide-[#ADB293]/45">
+          <div className="divide-y divide-[#C8CEB8]">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => handleAnchorClick(item.href)}
-                className="flex items-center justify-between py-3.5 text-[17px] font-normal text-[#1E2616] transition-colors hover:text-[#46562D]"
+                className="flex min-h-[50px] items-center justify-between py-3 text-[17px] font-normal text-[#171E10] transition-colors hover:text-[#3D4C26]"
               >
                 <span>{item.label}</span>
-                <span className="text-sm text-[#46562D]" aria-hidden="true">→</span>
+                <span className="text-base text-[#3D4C26]" aria-hidden="true">→</span>
               </a>
             ))}
           </div>
 
-          <div className="mt-5 flex flex-col gap-2.5 pt-2 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenAuthModal();
               }}
-              className="min-h-[46px] cursor-pointer rounded-full bg-[#46562D] px-5 py-2.5 text-sm font-normal text-white"
+              className="min-h-[50px] cursor-pointer rounded-full bg-[#3D4C26] px-6 py-3 text-[15px] font-medium text-white"
             >
               {activeUser ? `Cambiar perfil (${activeUser.name})` : 'Ingresar a Perfiles Demo'}
             </button>
@@ -288,7 +288,7 @@ export function BotanicalHeader({
                   setMobileOpen(false);
                   onLogout();
                 }}
-                className="min-h-[46px] cursor-pointer rounded-full border border-[#1E2616]/30 px-5 py-2.5 text-sm font-normal text-[#1E2616]"
+                className="min-h-[50px] cursor-pointer rounded-full border border-[#171E10]/35 px-6 py-3 text-[15px] font-medium text-[#171E10]"
               >
                 Cerrar sesión
               </button>
@@ -298,7 +298,7 @@ export function BotanicalHeader({
               href={`https://wa.me/${STORE_SOCIALS.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-numeric inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#46562D] px-5 py-2.5 text-sm font-normal text-[#46562D]"
+              className="font-numeric inline-flex min-h-[50px] items-center justify-center rounded-full border-2 border-[#3D4C26] px-6 py-3 text-[15px] font-medium text-[#222B16]"
             >
               WhatsApp {STORE_SOCIALS.whatsappDisplay}
             </a>

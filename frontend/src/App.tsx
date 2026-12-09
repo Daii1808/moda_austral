@@ -27,6 +27,7 @@ import { useScrollReveal, useWindowScrollMetrics } from '@/hooks/useScrollChoreo
 import { BotanicalHeader } from '@/components/layout/BotanicalHeader';
 import { BotanicalHero } from '@/components/sections/BotanicalHero';
 import { OffersShowcase } from '@/components/sections/OffersShowcase';
+import { StoreSpacesGallery } from '@/components/sections/StoreSpacesGallery';
 import { StoryScrollSection } from '@/components/sections/StoryScrollSection';
 import { PhotoInquirySection } from '@/components/sections/PhotoInquirySection';
 import { BranchesAndSocialSection } from '@/components/sections/BranchesAndSocialSection';
@@ -257,6 +258,10 @@ export function App() {
             onConsultBanner={(branch, title) => jumpToPhotoInquiry(branch, title)}
           />
 
+          <StoreSpacesGallery
+            onConsultCategory={(categoryTitle) => jumpToPhotoInquiry('Lenca', categoryTitle)}
+          />
+
           <StoryScrollSection />
 
           <PhotoInquirySection
@@ -277,17 +282,17 @@ export function App() {
         </main>
       )}
 
-      {/* Botón flotante discreto de WhatsApp en vista pública */}
+      {/* Botón flotante de WhatsApp regulado por Ley de Fitts (min-h-48px, alto contraste) */}
       {activeView === 'public' && (
         <a
           href={`https://wa.me/${STORE_SOCIALS.whatsappNumber}`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Escribir por WhatsApp a Moda Austral"
-          className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#ADB293]/60 bg-[#2B361B] px-4 py-3 text-sm font-normal text-[#E8E9E4] shadow-lg transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[#46562D]"
+          className="fixed right-5 bottom-5 z-40 inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-white/35 bg-[#171E10] px-5 py-3 text-sm font-medium text-white shadow-xl transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[#3D4C26]"
         >
           <span className="h-2.5 w-2.5 rounded-full bg-[#ADB293]" aria-hidden="true" />
-          <span className="hidden sm:inline">WhatsApp</span>
+          <span>WhatsApp</span>
         </a>
       )}
 
